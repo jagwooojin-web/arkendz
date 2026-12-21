@@ -16,7 +16,9 @@
 
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('widget.css', me.src).href; document.head.append(css);
 
-  const copy = t => (navigator.clipboard ? navigator.clipboard.writeText(t).then(() => true, () => false) : Promise.resolve(false));
+  // 복사: 새 방식(clipboard)이 막힌 곳(앱 안 브라우저, 일부 폰 브라우저)에서는 옛 방식으로 한 번 더 해 본다
+  const oldCopy = t => { const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select(); ta.setSelectionRange(0, t.length); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} ta.remove(); return ok; };
+  const copy = t => { const ok = oldCopy(t); if (ok) return Promise.resolve(true); return navigator.clipboard ? navigator.clipboard.writeText(t).then(() => true, () => false) : Promise.resolve(false); };
   const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   // 글 안의 메일 주소는 눌러서 메일을 쓸 수 있게 한다(HTML 로 넣지 않고 글과 링크를 이어 붙인다)
   const withLinks = (el, text) => {

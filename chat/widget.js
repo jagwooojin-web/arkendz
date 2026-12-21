@@ -38,7 +38,9 @@
   const root = h('div', `akc ${MODE}`);
   const box = h('section', 'akc-box'); box.setAttribute('aria-label', '아켄즈 상담');
   const head = h('header', 'akc-head');
-  head.append(h('span', 'akc-mark', '[A–Z]'), h('span', 'akc-name', '아켄즈 상담'));
+  // 질문을 하나 누르면 처음 목록이 사라진다. 이 버튼으로 목록과 대화를 오간다(대화는 지워지지 않는다)
+  const back = h('button', 'akc-back'); back.type = 'button'; back.hidden = true;
+  head.append(back, h('span', 'akc-mark', '[A–Z]'), h('span', 'akc-name', '아켄즈 상담'));
   // 메일로 문의: 주소를 복사하고 대화창에 안내를 띄운 뒤 메일 앱도 열어 본다(메일 앱이 없으면 복사한 주소로 보내면 된다)
   const mail = h('button', 'akc-mail', '메일로 문의'); mail.type = 'button'; head.append(mail);
   mail.addEventListener('click', async () => {
@@ -82,9 +84,16 @@
   let msgs = [];
   try { msgs = JSON.parse(sessionStorage.getItem(KEY) || '[]').filter(m => m && m.content); } catch (_) {}
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-20))); } catch (_) {} };
-  const show = (role, text) => { const el = withLinks(h('p', `akc-m ${role === 'user' ? 'me' : role === 'note' ? 'note' : 'bot'}`), text); log.append(el); log.scrollTop = log.scrollHeight; return el; };
+  // home: 대화 도중에 다시 연 질문 목록(대화 글은 잠깐 가린다)
+  const setHome = on => {
+    log.classList.toggle('home', on); hello.hidden = !on; back.hidden = false;
+    back.textContent = on ? '대화 ›' : '‹ 목록'; back.setAttribute('aria-label', on ? '대화로 돌아가기' : '질문 목록으로 돌아가기');
+    log.scrollTop = on ? 0 : log.scrollHeight;
+  };
+  back.addEventListener('click', () => setHome(!log.classList.contains('home')));
+  const show = (role, text) => { if (log.classList.contains('home')) setHome(false); const el = withLinks(h('p', `akc-m ${role === 'user' ? 'me' : role === 'note' ? 'note' : 'bot'}`), text); log.append(el); log.scrollTop = log.scrollHeight; return el; };
   msgs.forEach(m => show(m.role, m.content));
-  if (msgs.length) hello.hidden = true;
+  if (msgs.length) setHome(false);
 
   const NOTE = {
     limit: `오늘 보낼 수 있는 질문을 모두 쓰셨어요. 더 궁금한 점은 ${MAIL} 으로 보내 주시면 대표가 직접 답드립니다.`,
@@ -94,7 +103,7 @@
   async function send(text) {
     text = (text || '').trim().slice(0, 600);
     if (!text || busy) return;
-    busy = true; btn.disabled = true; hello.hidden = true;
+    busy = true; btn.disabled = true; setHome(false);
     msgs.push({ role: 'user', content: text }); save(); show('user', text);
     input.value = ''; grow();
     const dots = h('div', 'akc-dots'); dots.append(h('i'), h('i'), h('i')); dots.setAttribute('aria-label', '답을 쓰는 중'); log.append(dots); log.scrollTop = log.scrollHeight;

@@ -14,7 +14,7 @@
   let SID = ''; try { SID = sessionStorage.getItem('akc-sid') || ''; } catch (_) {}
   if (!/^[a-z0-9]{8,32}$/.test(SID)) { SID = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => (b % 36).toString(36)).join(''); try { sessionStorage.setItem('akc-sid', SID); } catch (_) {} }
 
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('widget.css', me.src).href; document.head.append(css);
+  const css = document.createElement('link'); css.rel = 'stylesheet'; const u = new URL('widget.css', me.src); u.search = new URL(me.src).search; css.href = u.href;   // 올릴 때마다 붙는 ?v= 를 css 에도 document.head.append(css);
 
   // 복사: 새 방식(clipboard)이 막힌 곳(앱 안 브라우저, 일부 폰 브라우저)에서는 옛 방식으로 한 번 더 해 본다
   const oldCopy = t => { const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select(); ta.setSelectionRange(0, t.length); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} ta.remove(); return ok; };

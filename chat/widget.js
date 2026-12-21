@@ -48,12 +48,19 @@
 
   if (MODE === 'page') { root.append(box); }
   else {
-    const open = h('button', 'akc-open'); open.type = 'button'; open.append(h('b', '', '[A–Z]'), document.createTextNode('상담'));
+    // 정부24처럼 오른쪽 아래 둥근 버튼. 처음 온 사람에게는 한 번만 말풍선으로 알려 준다
+    const open = h('button', 'akc-open'); open.type = 'button'; open.setAttribute('aria-label', '아켄즈 상담 열기');
+    open.append(h('b', '', '[A–Z]'), h('span', '', '상담'));
+    const tip = h('button', 'akc-tip', me.dataset.tip || '궁금한 게 있으면 물어보세요'); tip.type = 'button'; tip.setAttribute('aria-hidden', 'true'); tip.tabIndex = -1;
+    let seenTip = false; try { seenTip = !!localStorage.getItem('akc-tip'); } catch (_) {}
+    const hideTip = () => { tip.classList.remove('on'); try { localStorage.setItem('akc-tip', '1'); } catch (_) {} };
+    if (!seenTip) setTimeout(() => { if (!root.classList.contains('on')) { tip.classList.add('on'); setTimeout(hideTip, 9000); } }, +(me.dataset.tipDelay || 4000));
+    tip.addEventListener('click', () => { hideTip(); open.click(); });
     const x = h('button', 'akc-x', '×'); x.type = 'button'; x.setAttribute('aria-label', '닫기'); head.append(x);
     const panel = h('div', 'akc-panel'); panel.append(box);
-    open.addEventListener('click', () => { root.classList.add('on'); setTimeout(() => input.focus(), 300); });
+    open.addEventListener('click', () => { hideTip(); root.classList.add('on'); if (matchMedia('(pointer:fine)').matches) setTimeout(() => input.focus(), 300); });
     x.addEventListener('click', () => root.classList.remove('on'));
-    root.append(open, panel);
+    root.append(tip, open, panel);
   }
   (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', () => document.body.append(root)) : document.body.append(root));
 

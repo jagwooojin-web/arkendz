@@ -62,3 +62,16 @@
 .akc.bubble.on .akc-open{visibility:hidden}
 @media (max-width:520px){ .akc.bubble .akc-panel{inset:0;width:auto;height:auto;border-radius:0} }
 @media (prefers-reduced-motion:reduce){ .akc *{transition:none!important;animation:none!important} }
+
+/* 오른쪽 아래 둥근 버튼과 말풍선. 붙이는 페이지가 --akc-bottom, --akc-right 로 자리를 정할 수 있다 */
+.akc.bubble .akc-open{right:var(--akc-right, 20px);bottom:var(--akc-bottom, calc(env(safe-area-inset-bottom, 0px) + 20px));width:60px;height:60px;padding:0;border-radius:50%;
+  flex-direction:column;justify-content:center;gap:0;background:var(--paper);color:var(--violet);box-shadow:0 8px 28px rgba(0,0,0,.35), 0 0 0 1px rgba(43,31,92,.12)}
+.akc.bubble .akc-open b{font-size:14px;font-weight:700;line-height:1.1}
+.akc.bubble .akc-open span{font-size:11px;font-weight:600;line-height:1.3;color:var(--ink)}
+.akc-tip{position:fixed;z-index:2147483000;right:var(--akc-right, 20px);bottom:calc(var(--akc-bottom, calc(env(safe-area-inset-bottom, 0px) + 20px)) + 72px);appearance:none;border:0;
+  max-width:min(240px, calc(100vw - 40px));padding:10px 14px;border-radius:14px 14px 4px 14px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:500;text-align:left;
+  box-shadow:0 8px 28px rgba(0,0,0,.35);opacity:0;transform:translateY(8px);visibility:hidden;transition:opacity .3s var(--ease), transform .3s var(--ease), visibility 0s .3s;cursor:pointer}
+.akc-tip.on{opacity:1;transform:none;visibility:visible;transition:opacity .3s var(--ease), transform .3s var(--ease)}
+.akc.bubble.on .akc-tip{display:none}
+.akc.bubble .akc-panel{bottom:var(--akc-bottom, calc(env(safe-area-inset-bottom, 0px) + 20px))}
+@media (max-width:520px){ .akc.bubble .akc-panel{bottom:0} }

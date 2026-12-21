@@ -75,3 +75,7 @@
 .akc.bubble.on .akc-tip{display:none}
 .akc.bubble .akc-panel{bottom:var(--akc-bottom, calc(env(safe-area-inset-bottom, 0px) + 20px))}
 @media (max-width:520px){ .akc.bubble .akc-panel{bottom:0} }
+
+/* '메일로 문의'는 버튼(누르면 주소 복사) */
+.akc .akc-mail{appearance:none;background:none;border:0;border-bottom:1px solid var(--hair);border-radius:0;padding:0 0 1px;font-size:13px;color:var(--ink-2);cursor:pointer}
+.akc-m a[data-copied]::after{content:" 복사됨";font-size:12px;color:var(--ink-2);text-decoration:none}

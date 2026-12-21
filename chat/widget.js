@@ -16,11 +16,16 @@
 
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('widget.css', me.src).href; document.head.append(css);
 
+  const copy = t => (navigator.clipboard ? navigator.clipboard.writeText(t).then(() => true, () => false) : Promise.resolve(false));
   const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   // 글 안의 메일 주소는 눌러서 메일을 쓸 수 있게 한다(HTML 로 넣지 않고 글과 링크를 이어 붙인다)
   const withLinks = (el, text) => {
     text.replace(/\*\*/g, '').split(/([\w.+-]+@[\w-]+\.[\w.]+)/).forEach((part, i) => {
-      if (i % 2) { const a = h('a', '', part); a.href = `mailto:${part}?subject=${encodeURIComponent('[아켄즈] 문의')}`; el.append(a); }
+      if (i % 2) {   // 메일 앱이 없는 컴퓨터에서는 mailto 가 아무 일도 안 한다: 누르면 주소를 복사해 두고 '복사됨'을 보여 준다
+        const a = h('a', '', part); a.href = `mailto:${part}?subject=${encodeURIComponent('[아켄즈] 문의')}`;
+        a.addEventListener('click', () => copy(part).then(ok => { if (ok) { a.dataset.copied = '1'; setTimeout(() => delete a.dataset.copied, 2500); } }));
+        el.append(a);
+      }
       else el.append(document.createTextNode(part));
     });
     return el;
@@ -31,7 +36,13 @@
   const box = h('section', 'akc-box'); box.setAttribute('aria-label', '아켄즈 상담');
   const head = h('header', 'akc-head');
   head.append(h('span', 'akc-mark', '[A–Z]'), h('span', 'akc-name', '아켄즈 상담'));
-  const mail = h('a', 'akc-mail', '메일로 문의'); mail.href = `mailto:${MAIL}?subject=${encodeURIComponent('[아켄즈] 문의')}`; head.append(mail);
+  // 메일로 문의: 주소를 복사하고 대화창에 안내를 띄운 뒤 메일 앱도 열어 본다(메일 앱이 없으면 복사한 주소로 보내면 된다)
+  const mail = h('button', 'akc-mail', '메일로 문의'); mail.type = 'button'; head.append(mail);
+  mail.addEventListener('click', async () => {
+    const ok = await copy(MAIL);
+    show('note', (ok ? `메일 주소를 복사했어요: ${MAIL}\n메일 앱이 열리지 않으면 쓰시는 메일에 붙여 넣어 보내 주세요.` : `메일 주소: ${MAIL}`) + '\n만들고 싶은 것, 원하는 일정, 예산을 함께 적어 주시면 더 빨리 안내드립니다.');
+    location.href = `mailto:${MAIL}?subject=${encodeURIComponent('[아켄즈] 문의')}`;
+  });
   const log = h('div', 'akc-log'); log.setAttribute('role', 'log'); log.setAttribute('aria-live', 'polite');
   const hello = h('div', 'akc-hello');
   hello.append(h('p', 'akc-say', 'If you can name it, I can make it.'),

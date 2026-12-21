@@ -36,6 +36,8 @@
 
   // 뼈대
   const root = h('div', `akc ${MODE}`);
+  // 꾸밈(css)이 오기 전에는 숨긴다: 느린 연결에서 꾸밈 없는 상담 창이 화면에 잠깐 비치던 것
+  root.style.display = 'none'; css.addEventListener('load', () => { root.style.display = ''; });
   const box = h('section', 'akc-box'); box.setAttribute('aria-label', '아켄즈 상담');
   const head = h('header', 'akc-head');
   // 질문을 하나 누르면 처음 목록이 사라진다. 이 버튼으로 목록과 대화를 오간다(대화는 지워지지 않는다)

@@ -34,8 +34,16 @@ function createFlame(w, h) {
   const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  /* Phones hide and show their browser bar as you scroll. Lengths follow the width only, so the page never shifts under the reader. */
+  const root = document.documentElement, probe = document.createElement('div'); probe.style.cssText = 'position:absolute;top:0;width:0;height:100vh;height:100lvh;visibility:hidden'; document.body.append(probe);
+  let mw = 0, tall = 0;
+  const measure = () => {
+    if (innerWidth !== mw || !navigator.maxTouchPoints) { mw = innerWidth; tall = 0; root.style.setProperty('--u', innerHeight / 100 + 'px'); }
+    const t = Math.max(probe.offsetHeight, innerHeight); if (t > tall) { tall = t; root.style.setProperty('--l', t + 'px'); }
+  };
+  addEventListener('resize', measure); measure();
   const inView = (el, m = 0) => { const r = el.getBoundingClientRect(); return r.bottom > -m && r.top < innerHeight + m; };
-  const progress = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+  const progress = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - el.firstElementChild.offsetHeight)); };
 
   /* Eased follow, so wheels and thumbs both feel like one motor. */
   const glide = () => { let v = null; return (p, dt) => (v = v === null || still || Math.abs(p - v) < .0004 ? p : lerp(v, p, 1 - Math.exp(-dt * 11))); };
@@ -84,7 +92,7 @@ function createFlame(w, h) {
     lowerIt.style.opacity = o; lowerIt.style.visibility = o < .01 ? 'hidden' : '';
     /* one line at a time, always in clear sky, timed to the passing arm */
     wPass.forEach((ws, i) => { const a = .14 + i * .205; slide(ws, j => 1 - ss(a + j * .014, a + .05 + j * .014, hp) - ss(a + .16 + j * .01, a + .2 + j * .01, hp)); });
-    slide(wLand, j => 1 - ss(.865 + j * .014, .925 + j * .014, hp));
+    slide(wLand, j => 1 - ss(.84 + j * .012, .9 + j * .012, hp));
     if (mast && innerWidth < 860) landed.style.left = clamp(mast.edge(170) + 12, 20, innerWidth * .36) + 'px'; else landed.style.left = '';
     if (mast) {
       const [x, y] = mast.tag(-1.02), m = clamp(1 - ss(0, .84, hp)) * 12;
@@ -146,24 +154,25 @@ function createFlame(w, h) {
   /* ------------------------------------------------ 3. wire brake */
   const rig = $('#rig'), snip = $('#snip'), result = $('#result');
   const P = { arm: $('#arm'), rollers: $('#rollers'), wire: $('#wire'), tail: $('#tail'), wT: $('#wedgeT'), wB: $('#wedgeB'), link: $('#link'), spring: $('#spring'), w1: $('#w1'), w2: $('#w2'), tilt: $('#tilt'), limit: $('#limit'), slash: $('#slash'), cue: $('#cue') };
-  const cut = { on: false, t: 0, y: 540, d: 0, b: 0, tail: 0, back: false };
-  const DROP = 66, REACH = 23;
+  const DROP = 66, REACH = 23, UP = 30, CUT = 288;
+  const cut = { on: false, t: 0, y: CUT, d: 0, b: 0, tail: 0, back: false };
+  const site = $('#brake'); $$('#brake .swap > *').forEach(el => { slot(el).forEach((w, i) => w.style.setProperty('--i', i)); });
   const rot = (x, y, a) => { const c = Math.cos(a), s = Math.sin(a); return [232 + x * c - y * s, 176 + x * s + y * c]; };
   const set = (el, k, v) => el.setAttribute(k, v);
   function drawRig() {
     const { d, b } = cut, a = -b * 26 * Math.PI / 180;
     const [cx, cy] = rot(68, -26, a), [lx, ly] = rot(-4, -52, a), [sx, sy] = rot(24, 0, a);
     const dx = (1 - b) * REACH, dy = dx * .3;
-    set(P.arm, 'transform', `translate(0 ${d})`); set(P.rollers, 'transform', `translate(0 ${d})`);
-    set(P.w1, 'transform', `rotate(${-d * 1.75} 70 150)`); set(P.w2, 'transform', `translate(${cx} ${cy}) rotate(${-d * 1.75})`);
+    set(P.arm, 'transform', `translate(0 ${d - UP})`); set(P.rollers, 'transform', `translate(0 ${d - UP})`);
+    set(P.w1, 'transform', `translate(70 150) rotate(${-d * 1.75})`); set(P.w2, 'transform', `translate(${cx} ${cy}) rotate(${-d * 1.75})`);
     set(P.tilt, 'transform', `rotate(${a * 180 / Math.PI} 232 176)`);
     set(P.wT, 'transform', `translate(${dx} ${-dy})`); set(P.wB, 'transform', `translate(${dx} ${dy})`);
     const px = 196 + dx;
     set(P.link, 'd', `M${px} ${98 - dy}V${134 + dy}M${px} 116L${lx} ${ly}`);
     let z = `M${sx} 184`; const n = 6, h = 184 - sy; for (let i = 1; i < n; i++) z += `L${sx + (i % 2 ? 9 : -9)} ${184 - h * i / n}`; set(P.spring, 'd', z + `L${sx} ${sy}`);
     /* wire: arm, over wheel 1, through the wedges, over wheel 2, down the pole */
-    let w = `M36 ${352 + d}V150A34 34 0 0 1 70 116L${cx} ${cy - 34}A34 34 0 0 1 ${cx + 34} ${cy}`;
-    if (!cut.on) w += 'L334 214V650';
+    let w = `M36 ${352 - UP + d}V150A34 34 0 0 1 70 116L${cx} ${cy - 34}A34 34 0 0 1 ${cx + 34} ${cy}`;
+    if (!cut.on) w += 'L334 214V1390';
     else {
       const e = cut.y - d - 6, k = Math.exp(-cut.t * 1.5), s = Math.sin(cut.t * 15) * 26 * k, s2 = Math.cos(cut.t * 12) * 20 * k + 8;
       w += `C${cx + 34 + s} ${lerp(cy, e, .4)} ${334 - s} ${lerp(cy, e, .7)} ${334 + s2} ${e}`;
@@ -171,15 +180,15 @@ function createFlame(w, h) {
     set(P.wire, 'd', w);
     if (cut.on) {
       const y = cut.y + 6 + cut.tail, k = Math.exp(-cut.t * 1.6), s = Math.sin(cut.t * 13) * 18 * k;
-      set(P.tail, 'd', y < 640 ? `M334 652C${334 - s} ${lerp(652, y, .4)} ${334 + s} ${lerp(652, y, .7)} ${334 - 12 * (1 - k)} ${y}` : '');
+      set(P.tail, 'd', cut.t < 1.3 ? `M334 1390C${334 - s} ${lerp(1390, y, .4)} ${334 + s} ${lerp(1390, y, .8)} ${334 - 12 * (1 - k)} ${y}` : '');
     } else set(P.tail, 'd', '');
   }
   function doCut(y) {
-    if (cut.on) return; Object.assign(cut, { on: true, t: 0, y: clamp(y, 440, 610), d: 0, b: 0, tail: 0, back: false });
+    if (cut.on) return; Object.assign(cut, { on: true, t: 0, y: clamp(y, 270, 400), d: 0, b: 0, tail: 0, back: false });
     P.cue.style.display = 'none'; P.limit.style.opacity = 1; result.textContent = ''; snip.disabled = true;
     if (still) { cut.t = 9; cut.d = DROP; cut.b = 1; cut.tail = 200; bitten(); drawRig(); }
   }
-  function bitten() { rig.classList.add('bit'); /* CSS adds the jolt and the sparks */ result.textContent = 'Held within 20 cm.'; snip.textContent = 'Reset the wire'; snip.disabled = false; if (navigator.vibrate) try { navigator.vibrate([30, 30, 60]); } catch (e) {} }
+  function bitten() { rig.classList.add('bit'); site.classList.add('held'); /* CSS adds the jolt and the sparks */ result.textContent = 'Held within 20 cm.'; snip.textContent = 'Reset the wire'; snip.disabled = false; if (navigator.vibrate) try { navigator.vibrate([30, 30, 60]); } catch (e) {} }
   function stepRig(dt) {
     if (!cut.on) return false;
     if (cut.back) {
@@ -189,25 +198,27 @@ function createFlame(w, h) {
     }
     const before = cut.t; cut.t += dt;
     const FALL = 1.05, k = clamp(cut.t / FALL);
-    cut.b = ss(.12, .97, k); cut.tail = 420 * Math.pow(clamp(cut.t / 1.3), 2);
+    cut.b = ss(.12, .97, k); cut.tail = 620 * Math.pow(clamp(cut.t / 1.3), 2);
     const after = Math.max(0, cut.t - FALL);
     cut.d = DROP * k * k + (after ? Math.exp(-after * 7) * Math.sin(after * 34) * 5 : 0);
     if (before < FALL && cut.t >= FALL) bitten();
     drawRig(); return cut.t < 5;
   }
   drawRig();
-  snip.addEventListener('click', () => { if (!cut.on) doCut(530); else if (!cut.back) { cut.back = true; rig.classList.remove('bit'); result.textContent = ''; snip.disabled = true; } });
+  snip.addEventListener('click', () => { if (!cut.on) doCut(CUT); else if (!cut.back) { cut.back = true; rig.classList.remove('bit'); site.classList.remove('held'); result.textContent = ''; snip.disabled = true; } });
   {
-    let last = null, trail = [];
-    const at = (e) => { const r = rig.getBoundingClientRect(), s = 390 / r.width; return [(e.clientX - r.left) * s, (e.clientY - r.top) * s]; };
-    const end = () => { last = null; trail = []; set(P.slash, 'd', ''); };
-    rig.addEventListener('pointerdown', (e) => { last = at(e); trail = [last]; if (!cut.on && Math.abs(last[0] - 334) < 22 && last[1] > 430) doCut(last[1]); });
+    let last = null, first = null, trail = [];
+    const at = (e) => { const m = rig.getScreenCTM().inverse(); return [e.clientX * m.a + e.clientY * m.c + m.e, e.clientX * m.b + e.clientY * m.d + m.f]; };
+    const end = () => { last = first = null; trail = []; set(P.slash, 'd', ''); };
+    rig.addEventListener('pointerdown', (e) => { last = first = at(e); trail = [last]; });
     rig.addEventListener('pointermove', (e) => {
-      if (!last) return; const p = at(e); trail.push(p); if (trail.length > 9) trail.shift();
+      if (!last) return; const p = at(e), y = (p[1] + last[1]) / 2; trail.push(p); if (trail.length > 9) trail.shift();
       set(P.slash, 'd', 'M' + trail.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L'));
-      if ((last[0] - 334) * (p[0] - 334) <= 0 && last[0] !== p[0] && (p[1] + last[1]) / 2 > 205) doCut((p[1] + last[1]) / 2);
+      if ((last[0] - 334) * (p[0] - 334) <= 0 && last[0] !== p[0] && y > 205) doCut(y);
       last = p;
     });
+    /* a plain tap on the wire counts too, a scroll that starts there does not */
+    rig.addEventListener('pointerup', (e) => { const p = at(e); if (first && Math.hypot(p[0] - first[0], p[1] - first[1]) < 9 && Math.abs(p[0] - 334) < 26 && p[1] > 205) doCut(p[1]); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => rig.addEventListener(n, end));
   }
 

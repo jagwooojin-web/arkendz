@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0d2350">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='660 20 940 600'%3E%3Cpath fill='%23FFC524' d='M1100 145 942 52 708 182v280l234 130 234-130V343l-91-50v114l-143 80-142-80V238l142-81 68 38z'/%3E%3Cpath fill='%23FF6A13' d='M1085 293V182l237-130 234 128v317l-89 48V238l-145-81-146 83v103z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/font.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -105,71 +105,87 @@
 
   <!-- 3. The wire brake -->
   <section id="brake">
-    <div class="say">
-      <h2>Go ahead, cut the wire.</h2>
-      <p>It is the first thing people ask about a camera hanging on a rope. Swipe across the orange wire.</p>
-    </div>
-    <div class="cut">
-      <svg id="rig" viewBox="0 0 390 640" role="img" aria-label="Cutaway of the top of an ArtPole. A wire runs from the camera arm, over two wheels, and down inside the pole to the winch.">
+    <div class="scrub bite"><div class="pin">
+      <h2 class="swap"><span class="ask">Go ahead, cut the wire.</span><span class="ans" aria-hidden="true">Held within 20 cm.</span></h2>
+      <p class="swap"><span class="ask">Swipe across the orange wire.</span><span class="ans" aria-hidden="true">The wedges at the top caught it.</span></p>
+      <svg id="rig" viewBox="0 30 390 436" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Cutaway of the top of an ArtPole. A wire runs from the camera arm, over two wheels, and down inside the pole to the winch.">
         <defs>
-          <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v9" stroke="#FFC524" stroke-width="3"/></pattern>
-          <clipPath id="view"><rect width="390" height="640"/></clipPath>
+          <linearGradient id="gAlu" x2="0" y2="1"><stop stop-color="#fbfcfd"/><stop offset=".16" stop-color="#dfe5ea"/><stop offset=".62" stop-color="#b7c1ca"/><stop offset="1" stop-color="#8996a2"/></linearGradient>
+          <linearGradient id="gHood" x2="0" y2="1"><stop stop-color="#4b7cf0"/><stop offset=".18" stop-color="#2657cc"/><stop offset="1" stop-color="#12327f"/></linearGradient>
+          <linearGradient id="gShell" x2="0" y2="1"><stop stop-color="#5a88f2"/><stop offset=".3" stop-color="#2a5ad0"/><stop offset="1" stop-color="#17409f"/></linearGradient>
+          <linearGradient id="gBox" x2="0" y2="1"><stop stop-color="#070d19"/><stop offset=".5" stop-color="#101c33"/><stop offset="1" stop-color="#1a2b4b"/></linearGradient>
+          <linearGradient id="gWall"><stop stop-color="#7c8996"/><stop offset=".4" stop-color="#eef2f5"/><stop offset="1" stop-color="#98a4af"/></linearGradient>
+          <linearGradient id="gBore"><stop stop-color="#03060c"/><stop offset=".22" stop-color="#0c1629"/><stop offset=".6" stop-color="#16233d"/><stop offset="1" stop-color="#04080f"/></linearGradient>
+          <linearGradient id="gBlock" x2="0" y2="1"><stop stop-color="#8b98a5"/><stop offset=".5" stop-color="#5c6976"/><stop offset="1" stop-color="#414c58"/></linearGradient>
+          <linearGradient id="gJaw" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#bcc7d1"/></linearGradient>
+          <linearGradient id="gHot" x2="0" y2="1"><stop stop-color="#fff3cf"/><stop offset="1" stop-color="#ffb428"/></linearGradient>
+          <linearGradient id="gPlate" x2="1" y2="1"><stop stop-color="#c3cdd6"/><stop offset=".55" stop-color="#8996a3"/><stop offset="1" stop-color="#5f6c79"/></linearGradient>
+          <radialGradient id="gRim" cx=".36" cy=".28" r=".85"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#b9c4cd"/><stop offset="1" stop-color="#5b6874"/></radialGradient>
+          <radialGradient id="gWeb" cx=".4" cy=".3" r=".9"><stop stop-color="#93a0ac"/><stop offset="1" stop-color="#3b4753"/></radialGradient>
+          <radialGradient id="gLens" cx=".35" cy=".3" r=".8"><stop stop-color="#a8c8ff"/><stop offset=".3" stop-color="#2c4f97"/><stop offset="1" stop-color="#060b15"/></radialGradient>
+          <radialGradient id="gGlow"><stop stop-color="#ffc85a" stop-opacity=".85"/><stop offset=".45" stop-color="#ff9a2e" stop-opacity=".3"/><stop offset="1" stop-color="#ff8a1e" stop-opacity="0"/></radialGradient>
+          <linearGradient id="gShade" x2="0" y2="1"><stop stop-color="#0a1428" stop-opacity=".55"/><stop offset="1" stop-color="#0a1428" stop-opacity="0"/></linearGradient>
+          <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v9" stroke="#FFC524" stroke-width="2.4"/></pattern>
+          <pattern id="brush" width="70" height="7" patternUnits="userSpaceOnUse"><path d="M0 1.5h44M20 4h50M6 6h30" stroke="#5e6b78" stroke-opacity=".16" stroke-width=".7"/></pattern>
+          <path id="wire"/><path id="tail"/><path id="link"/><path id="spring"/>
         </defs>
-        <g clip-path="url(#view)">
-          <!-- travelling arm, behind the pole -->
-          <g id="arm">
-            <path class="fill" d="M12 352h390v66H300L70 398 12 384z"/>
-            <path class="line" d="M12 352h390M70 398 82 352"/>
-            <circle class="solid" cx="36" cy="352" r="7"/>
-            <g>
-              <path class="fill" d="M140 352v-10h54v10zM136 342c-6-20-4-44 6-50h50c10 6 12 30 6 50z"/>
-              <circle class="line" cx="167" cy="316" r="9"/>
-              <path class="fill" d="M112 258h112v36H112z"/>
-              <path class="hood" d="M92 236h134l22 6-10 30H136l-18 14H96l-22-34z"/>
-              <path class="solid" d="M100 262h12v26h-12z"/>
-              <circle cx="98" cy="275" r="11" fill="#FFC524"/><circle cx="96" cy="275" r="5.5" fill="#0d2350"/>
-              <image href="assets/artpole-white.webp" x="140" y="243" width="72" height="28"/>
-            </g>
-          </g>
-          <!-- pole, cut open -->
-          <path d="M296 192h78v460h-78z" fill="#0d2350"/>
-          <path class="wall" d="M292 192h9v460h-9zM367 192h9v460h-9z"/>
-          <g id="rollers"><circle class="solid" cx="285" cy="366" r="8"/><circle class="solid" cx="285" cy="406" r="8"/><circle class="solid" cx="383" cy="366" r="8"/><circle class="solid" cx="383" cy="406" r="8"/></g>
-          <!-- head -->
-          <path class="head" d="M8 192V56c0-8 6-14 14-14h346c8 0 14 6 14 14v136"/>
-          <!-- wire -->
-          <path id="tail" class="wire"/>
-          <path id="wire" class="wire"/>
-          <!-- wedge brake -->
-          <path class="wall" d="M126 64h82v18.4L126 107zM126 168h82v-18.4L126 125z"/>
-          <g id="wedgeT"><path class="jaw" d="M134 104.6 196 86v26l-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-6 4z"/></g>
-          <g id="wedgeB"><path class="jaw" d="M134 127.4 196 146v-26l-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-6-4z"/></g>
-          <path id="link" class="rod"/>
-          <path id="spring" class="spring"/>
-          <!-- wheels -->
-          <path class="wall" d="M54 186V150h32v36z"/>
-          <g id="w1"><circle class="wheel" cx="70" cy="150" r="33"/><circle class="solid" cx="70" cy="150" r="6"/><path class="line" d="M70 126v12M70 162v12M46 150h12M82 150h12"/></g>
-          <g id="tilt"><path class="jaw plate" d="M220 178l4-62h16l66 20a14 14 0 0 1 4 26l-70 26z"/><circle class="solid" cx="232" cy="176" r="5"/><circle class="solid" cx="228" cy="124" r="4.5"/></g>
-          <g id="w2"><circle class="wheel" r="33"/><circle class="solid" r="6"/><path class="line" d="M0-24v12M0 12v12M-24 0h12M12 0h12"/></g>
-          <path class="wall" d="M8 184h22v10H8zM44 184h282v10H44zM342 184h40v10h-40z"/>
-          <!-- 20 cm limit -->
-          <g id="limit"><path d="M244 352h22v110h-22z" fill="url(#hatch)" opacity=".55"/><path class="mark" d="M12 352h254M12 462h254"/><text x="14" y="480">20 cm limit</text></g>
-          <text class="held" x="14" y="552" aria-hidden="true">Held within</text><text class="held" x="14" y="594" aria-hidden="true">20 cm.</text>
-          <g class="spark" aria-hidden="true"><path d="M212 100l16-12M216 112h21M212 126l14 12M118 96l-14-13M112 116H92M118 136l-14 13M150 60l-3-17M178 60l5-16M150 172l-3 16M178 172l5 16"/></g>
-          <path id="slash" class="slash"/>
-          <g id="cue"><path class="cue" d="M282 556h104"/><circle class="cue" cx="282" cy="556" r="9"/></g>
+        <!-- travelling arm, behind the pole -->
+        <g id="arm" transform="translate(0 -30)">
+          <path d="M12 352h386l-7 15 12 17-9 16 4 18H300L70 398 12 384z" fill="url(#gAlu)" stroke="#e9eef3" stroke-width="1"/>
+          <path d="M12 352h386l-7 15 12 17-9 16 4 18H300L70 398 12 384z" fill="url(#brush)"/>
+          <path d="M12 384 70 398 300 418" fill="none" stroke="#5d6a77" stroke-width="1.6"/><path d="M70 398 82 352M206 410V352" fill="none" stroke="#6d7986" stroke-width="1.1"/><path d="M71.4 398 83.4 352M207.3 410V352" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".9"/>
+          <g transform="translate(94 362)"><circle r="3.2" fill="#dfe6ec"/><circle r="3.2" fill="none" stroke="#3b4652" stroke-width=".9"/><path d="M-1.6 0h3.2" stroke="#56626e" stroke-width="1"/></g><g transform="translate(88 388)"><circle r="3.2" fill="#dfe6ec"/><circle r="3.2" fill="none" stroke="#3b4652" stroke-width=".9"/><path d="M-1.6 0h3.2" stroke="#56626e" stroke-width="1"/></g><g transform="translate(195 362)"><circle r="3.2" fill="#dfe6ec"/><circle r="3.2" fill="none" stroke="#3b4652" stroke-width=".9"/><path d="M-1.6 0h3.2" stroke="#56626e" stroke-width="1"/></g><g transform="translate(195 398)"><circle r="3.2" fill="#dfe6ec"/><circle r="3.2" fill="none" stroke="#3b4652" stroke-width=".9"/><path d="M-1.6 0h3.2" stroke="#56626e" stroke-width="1"/></g><g transform="translate(218 362)"><circle r="3.2" fill="#dfe6ec"/><circle r="3.2" fill="none" stroke="#3b4652" stroke-width=".9"/><path d="M-1.6 0h3.2" stroke="#56626e" stroke-width="1"/></g><g transform="translate(218 400)"><circle r="3.2" fill="#dfe6ec"/><circle r="3.2" fill="none" stroke="#3b4652" stroke-width=".9"/><path d="M-1.6 0h3.2" stroke="#56626e" stroke-width="1"/></g>
+          <circle cx="36" cy="352" r="8.5" fill="url(#gRim)" stroke="#2a333d"/><circle cx="36" cy="352" r="3" fill="#26303a"/>
+          <path d="M136 352v-9h62v9z" fill="#2a333e"/>
+          <path d="M136 342c-6-20-4-44 6-50h50c10 6 12 30 6 50z" fill="url(#gAlu)" stroke="#7b8794" stroke-width=".9"/><path d="M137 296h60v13h-63z" fill="url(#gShade)"/>
+          <circle cx="167" cy="320" r="10" fill="url(#gWeb)" stroke="#e9eef3" stroke-width="1"/><circle cx="167" cy="320" r="3" fill="#1b242e"/>
+          <path d="M112 258h112v36H112z" fill="url(#gAlu)" stroke="#7b8794" stroke-width=".9"/><path d="M112 270h112v12H112z" fill="url(#gShade)"/>
+          
+          <path d="M92 236h134l22 6-10 30H136l-18 14H96l-22-34z" fill="url(#gHood)"/><path d="M75 251.500 92.600 237h133l21 5.800" fill="none" stroke="#a9c4ff" stroke-width="1.5" stroke-linejoin="round"/>
+          <g transform="translate(86 270) rotate(-33)"><path d="M3-16h-10a4 4 0 0 0-4 4v24a4 4 0 0 0 4 4H3z" fill="#0d131b" stroke="#8592a0" stroke-width=".9"/><ellipse cx="-11" rx="4.6" ry="12.500" fill="url(#gLens)" stroke="#c9d3dc" stroke-width=".9"/><path d="M-13.500-6.500q1.200-2.500 2.600-3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".9"/></g>
+          <image href="assets/artpole-white.webp" x="142" y="241" width="68" height="26"/>
         </g>
+        <!-- pole, cut open -->
+        <path d="M296 192h78v1200h-78z" fill="url(#gBore)"/><path d="M322 194v1200M350 194v1200" stroke="#fff" stroke-opacity=".05"/><path d="M301 194h66v34h-66z" fill="url(#gShade)"/>
+        <path d="M291 192h10v1200h-10zM367 192h10v1200h-10z" fill="url(#gWall)"/>
+        <g id="rollers" transform="translate(0 -30)"><g transform="translate(283 366)"><circle r="8" fill="#161d26" stroke="#d5dde4" stroke-width="1.6"/><circle r="2.6" fill="#c9d2da"/></g><g transform="translate(283 406)"><circle r="8" fill="#161d26" stroke="#d5dde4" stroke-width="1.6"/><circle r="2.6" fill="#c9d2da"/></g><g transform="translate(385 366)"><circle r="8" fill="#161d26" stroke="#d5dde4" stroke-width="1.6"/><circle r="2.6" fill="#c9d2da"/></g><g transform="translate(385 406)"><circle r="8" fill="#161d26" stroke="#d5dde4" stroke-width="1.6"/><circle r="2.6" fill="#c9d2da"/></g></g>
+        <!-- head -->
+        <path d="M12 190V58c0-8 6-14 14-14h338c8 0 14 6 14 14v132z" fill="url(#gBox)"/>
+        <path d="M12 190V58c0-8 6-14 14-14h338c8 0 14 6 14 14v132" fill="none" stroke="url(#gShell)" stroke-width="8"/><path d="M8.600 186V57c0-10 7-16.500 17-16.500h338.800c10 0 17 6.500 17 16.500v129" fill="none" stroke="#b9ceff" stroke-opacity=".75" stroke-width="1.2"/>
+        <circle class="glow" cx="166" cy="116" r="92" fill="url(#gGlow)"/>
+        <path d="M54 186v-36h32v36z" fill="url(#gBlock)"/>
+        <!-- wire -->
+        <g class="rope"><use href="#tail" class="r1"/><use href="#tail" class="r2"/><use href="#tail" class="r3"/><use href="#wire" class="r1"/><use href="#wire" class="r2"/><use href="#wire" class="r3"/></g>
+        <!-- wedge brake -->
+        <path d="M126 64h82v18.400L126 107zM126 168h82v-18.400L126 125z" fill="url(#gBlock)" stroke="#c4ced7" stroke-width="1" stroke-linejoin="round"/>
+        <g transform="translate(138 75)"><circle r="3.2" fill="#dfe6ec"/><circle r="3.2" fill="none" stroke="#3b4652" stroke-width=".9"/><path d="M-1.6 0h3.2" stroke="#56626e" stroke-width="1"/></g><g transform="translate(196 72)"><circle r="3.2" fill="#dfe6ec"/><circle r="3.2" fill="none" stroke="#3b4652" stroke-width=".9"/><path d="M-1.6 0h3.2" stroke="#56626e" stroke-width="1"/></g><g transform="translate(138 157)"><circle r="3.2" fill="#dfe6ec"/><circle r="3.2" fill="none" stroke="#3b4652" stroke-width=".9"/><path d="M-1.6 0h3.2" stroke="#56626e" stroke-width="1"/></g><g transform="translate(196 160)"><circle r="3.2" fill="#dfe6ec"/><circle r="3.2" fill="none" stroke="#3b4652" stroke-width=".9"/><path d="M-1.6 0h3.2" stroke="#56626e" stroke-width="1"/></g>
+        <g id="wedgeT"><path class="jaw" d="M134 104.6 196 86v26l-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-6 4z"/></g>
+        <g id="wedgeB"><path class="jaw" d="M134 127.4 196 146v-26l-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-6-4z"/></g>
+        <use href="#link" class="rod1"/><use href="#link" class="rod2"/>
+        <use href="#spring" class="sp1"/><use href="#spring" class="sp2"/>
+        <!-- wheels -->
+        <g id="w1"><circle r="31" fill="url(#gRim)" stroke="#2a333d" stroke-width="1.2"/><circle r="26.5" fill="none" stroke="#1d2630" stroke-opacity=".55" stroke-width="2.6"/><circle r="24" fill="url(#gWeb)"/><circle cx="0.01" cy="-15.50" r="4.7" fill="#0c1526" stroke="#e4eaf0" stroke-opacity=".5" stroke-width=".8"/><circle cx="14.75" cy="-4.78" r="4.7" fill="#0c1526" stroke="#e4eaf0" stroke-opacity=".5" stroke-width=".8"/><circle cx="9.10" cy="12.55" r="4.7" fill="#0c1526" stroke="#e4eaf0" stroke-opacity=".5" stroke-width=".8"/><circle cx="-9.12" cy="12.53" r="4.7" fill="#0c1526" stroke="#e4eaf0" stroke-opacity=".5" stroke-width=".8"/><circle cx="-14.74" cy="-4.80" r="4.7" fill="#0c1526" stroke="#e4eaf0" stroke-opacity=".5" stroke-width=".8"/><circle r="7" fill="url(#gRim)" stroke="#2a333d"/><circle r="2.6" fill="#26303a"/></g>
+        <g id="tilt"><path d="M220 178l4-62h16l66 20a14 14 0 0 1 4 26l-70 26z" fill="url(#gPlate)" stroke="#e6ecf1" stroke-width="1.1" stroke-linejoin="round"/><g transform="translate(232 176)"><circle r="4.6" fill="#dfe6ec"/><circle r="4.6" fill="none" stroke="#3b4652" stroke-width=".9"/><path d="M-2.3 0h4.6" stroke="#56626e" stroke-width="1"/></g><g transform="translate(229 124)"><circle r="4" fill="#dfe6ec"/><circle r="4" fill="none" stroke="#3b4652" stroke-width=".9"/><path d="M-2.0 0h4.0" stroke="#56626e" stroke-width="1"/></g></g>
+        <g id="w2"><circle r="31" fill="url(#gRim)" stroke="#2a333d" stroke-width="1.2"/><circle r="26.5" fill="none" stroke="#1d2630" stroke-opacity=".55" stroke-width="2.6"/><circle r="24" fill="url(#gWeb)"/><circle cx="0.01" cy="-15.50" r="4.7" fill="#0c1526" stroke="#e4eaf0" stroke-opacity=".5" stroke-width=".8"/><circle cx="14.75" cy="-4.78" r="4.7" fill="#0c1526" stroke="#e4eaf0" stroke-opacity=".5" stroke-width=".8"/><circle cx="9.10" cy="12.55" r="4.7" fill="#0c1526" stroke="#e4eaf0" stroke-opacity=".5" stroke-width=".8"/><circle cx="-9.12" cy="12.53" r="4.7" fill="#0c1526" stroke="#e4eaf0" stroke-opacity=".5" stroke-width=".8"/><circle cx="-14.74" cy="-4.80" r="4.7" fill="#0c1526" stroke="#e4eaf0" stroke-opacity=".5" stroke-width=".8"/><circle r="7" fill="url(#gRim)" stroke="#2a333d"/><circle r="2.6" fill="#26303a"/></g>
+        <path d="M8 184h20v10H8zM44 184h282v10H44zM342 184h40v10h-40z" fill="url(#gAlu)"/>
+        <!-- 20 cm limit -->
+        <g id="limit" transform="translate(0 -30)"><path d="M248 352h20v110h-20z" fill="url(#hatch)" opacity=".7"/><path class="mark" d="M12 352h256M12 462h256"/><text x="12" y="481">20 cm limit</text></g>
+        <g class="spark" aria-hidden="true"><path d="M212 100l16-12M216 112h21M212 126l14 12M118 96l-14-13M112 116H92M118 136l-14 13M150 60l-3-17M178 60l5-16M150 172l-3 16M178 172l5 16"/></g>
+        <path id="slash" class="slash"/>
+        <g id="cue"><path class="cue" d="M276 288h112"/><circle class="cue" cx="276" cy="288" r="9"/></g>
       </svg>
       <div class="act">
         <button class="btn" type="button" id="snip">Cut the wire</button>
         <p id="result" role="status"></p>
       </div>
-    </div>
+    </div></div>
     <div class="why">
       <h3>The rope brakes itself</h3>
-      <p>Tension in the wire holds a spring-loaded bracket down. <b>When the wire breaks or goes slack, the bracket tips and pushes toothed wedges onto the rope.</b> The arm is held within 20 cm. The brake is mechanical and independent of the winch.</p>
-      <p>A second ISON linkage keeps the arm level even when the load sits to one side.</p>
-      <p class="note">Simplified from the drawings in Korean Patent <span style="white-space:nowrap">10-1944453</span> and shown in slow motion.</p>
+      <div>
+        <p>“What if the rope snaps?” is the first thing people ask. Tension in the wire holds a spring-loaded bracket down. <b>When the wire breaks or goes slack, the bracket tips and pushes toothed wedges onto the rope.</b> The arm is held within 20 cm. The brake is mechanical and independent of the winch.</p>
+        <p>A second ISON linkage keeps the arm level even when the load sits to one side.</p>
+        <p class="note">Simplified from the drawings in Korean Patent <span style="white-space:nowrap">10-1944453</span> and shown in slow motion.</p>
+      </div>
     </div>
   </section>
 
@@ -276,9 +292,9 @@
   <p>Design proposal by Arkendz for ISON Co., Ltd. This is not the official ISON site. Product images, film and logos belong to ISON.</p>
 </footer>
 
-<script src="assets/textures.js" defer></script>
+<script src="assets/textures.js?v=3" defer></script>
 <script src="assets/three-r180.js" defer></script>
-<script src="scene.js" defer></script>
-<script src="main.js" defer></script>
+<script src="scene.js?v=3" defer></script>
+<script src="main.js?v=3" defer></script>
 </body>
 </html>

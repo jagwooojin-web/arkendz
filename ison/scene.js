@@ -25,11 +25,11 @@ window.createMast = function (canvas) {
       float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
       void main(){
         vec3 v=normalize(d);float y=max(v.y,0.);
-        vec3 lo=vec3(.845,.95,.99),mi=vec3(.56,.79,.955),hi=vec3(.22,.53,.83),ze=vec3(.12,.38,.70);
+        vec3 lo=vec3(.95,.945,.92),mi=vec3(.71,.83,.92),hi=vec3(.37,.585,.80),ze=vec3(.18,.38,.62);
         vec3 c=mix(lo,mi,smoothstep(0.,.26,y));c=mix(c,hi,smoothstep(.2,.68,y));c=mix(c,ze,smoothstep(.62,1.,y));
         vec2 q=v.xz/(v.y+.22);
         float w=fb(q*vec2(.62,2.9)+fb(q*1.3)*.9);
-        c=mix(c,vec3(1.),smoothstep(.46,.92,w)*.46*smoothstep(.03,.3,y));
+        c=mix(c,vec3(1.),smoothstep(.46,.92,w)*.3*smoothstep(.03,.3,y));
         ${hdr ? 'float s=max(dot(v,normalize(vec3(.55,.62,.56))),0.);c=pow(c,vec3(2.2))*1.15+vec3(1.,.95,.86)*pow(s,60.)*22.;if(v.y<0.)c=vec3(.34,.36,.37);' : ''}
         gl_FragColor=vec4(c+(h(gl_FragCoord.xy)-.5)/190.,1.);
       }`
@@ -45,7 +45,7 @@ window.createMast = function (canvas) {
     pm.dispose();
   }
 
-  const sun = new T.DirectionalLight(0xfff3dd, 2.9);
+  const sun = new T.DirectionalLight(0xffecd0, 3.0);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 2048);
   Object.assign(sun.shadow.camera, { left: -2.2, right: 2.2, near: 1 });
@@ -59,7 +59,7 @@ window.createMast = function (canvas) {
   const brushed = canvasTex(256, 256, (x) => { x.fillStyle = '#f1f3f4'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 900; i++) { x.fillStyle = grey(any(1) < .5 ? 255 : 150, .05 + any(.09)); x.fillRect(any(256) - 60, any(256), 60 + any(160), 1); } });
   const powder = canvasTex(128, 128, (x) => { x.fillStyle = '#fff'; x.fillRect(0, 0, 128, 128); for (let i = 0; i < 2600; i++) { x.fillStyle = grey(any(1) < .5 ? 255 : 170, .28); x.fillRect(any(128), any(128), 1, 1); } }); powder.repeat.set(3, 3);
   const M = {
-    blue: std(0x1f50c4, 0.44, 0.12, { map: powder }),
+    blue: std(0x1a45ab, 0.4, 0.18, { map: powder }),
     alu: std(0xdfe3e6, 0.38, 0.42, { map: brushed }),
     white: std(0xf0f2f3, 0.42),
     grey: std(0xc3c9cd, 0.48, 0.15),

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ISON English site proposal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d2350">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='660 20 940 600'%3E%3Cpath fill='%23FFC524' d='M1100 145 942 52 708 182v280l234 130 234-130V343l-91-50v114l-143 80-142-80V238l142-81 68 38z'/%3E%3Cpath fill='%23FF6A13' d='M1085 293V182l237-130 234 128v317l-89 48V238l-145-81-146 83v103z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/font.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<p class="notice">Arkendz design proposal, not the official ISON site</p>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="tag" aria-hidden="true"><b></b></div>
+
+<header>
+  <a class="logo" href="#top" aria-label="ISON, back to top">
+    <svg viewBox="50 45 1515 555" role="img" aria-label="ISON"><g class="is"><path d="M57 110l88-45v427l-88 51z"/><path d="M650 188 425 65 197 190v52l315 185-87 53-228-127v97l228 127 225-125v-52L338 212l87-49 225 129z"/></g><path fill="#FFC524" d="M1100 145 942 52 708 182v280l234 130 234-130V343l-91-50v114l-143 80-142-80V238l142-81 68 38z"/><path fill="#FF6A13" d="M1085 293V182l237-130 234 128v317l-89 48V238l-145-81-146 83v103z"/></svg>
+  </a>
+  <nav aria-label="Main">
+    <a href="#artpole">ArtPole</a><a href="#brake">Wire brake</a><a href="#onhive">OnHive</a><a href="#robom">RoboM</a><a href="#record">Track record</a>
+  </nav>
+  <a class="btn small" href="#reach">Contact</a>
+</header>
+
+<main id="top">
+
+  <!-- 1. The camera comes down -->
+  <section id="descent">
+    <div class="pin">
+      <div class="open">
+        <h1>The camera comes down to you.</h1>
+        <p>ISON makes surveillance poles that lower their cameras to the ground for repair.</p>
+      </div>
+      <ul class="passing" aria-label="What you no longer need">
+        <li>Nobody climbs.</li>
+        <li>No crane comes.</li>
+        <li>No lane closes.</li>
+      </ul>
+      <h2 class="landed">Now fix it standing up.</h2>
+      <button class="lower" id="lowerIt" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v16M5 12.5l7 7 7-7"/></svg>Lower the camera</button>
+    </div>
+  </section>
+
+  <section id="ground">
+    <figure>
+      <video id="film" muted loop playsinline preload="none" aria-label="An ArtPole camera comes down beside a toll plaza and a technician in a hard hat checks it from the ground"></video>
+      <figcaption>From ISON’s ArtPole film</figcaption>
+    </figure>
+    <div class="say">
+      <h2>Clean it, swap it, send it back up.</h2>
+      <p>A camera on a tall pole usually needs a climber or a crane before anyone can touch it. <b>ArtPole brings the camera down instead.</b> The technician stays on the ground and the traffic keeps moving.</p>
+      <p>ISON puts the saving in upkeep at up to 70%, because the lift truck and the crane stay home.</p>
+    </div>
+  </section>
+
+  <!-- 2. ArtPole -->
+  <section id="artpole">
+    <div class="hold">
+      <div class="say">
+        <h2>Take the remote.</h2>
+        <p>A motor winch and wire rope do the lifting. You press a button.</p>
+      </div>
+      <div class="remote">
+        <fieldset>
+          <legend>Pole height</legend>
+          <label><input type="radio" name="h" id="h12" value="12" checked><span>12 m</span></label>
+          <label><input type="radio" name="h" id="h20" value="20"><span>20 m</span></label>
+          <label><input type="radio" name="h" id="h30" value="30"><span>30 m</span></label>
+        </fieldset>
+        <div class="keys">
+          <button type="button" id="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l9 13H3z"/></svg>Raise</button>
+          <button type="button" id="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>Stop</button>
+          <button type="button" id="down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19L3 6h18z"/></svg>Lower</button>
+        </div>
+        <p id="state" role="status">Camera at 12 m</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="spec">
+    <img src="assets/highmast.webp" width="468" height="1320" loading="lazy" alt="Two ArtPole high masts side by side, one with its white camera arm at the top and one with the arm lowered to the control cabinet">
+    <div>
+      <h2>Rated for 60 m/s wind and a 100 kg load.</h2>
+      <p>ArtPole High Mast stands on expressways, at airports and ports, and along coastlines and military perimeters. It carries cameras, loudspeakers, lighting or Wi-Fi.</p>
+      <dl>
+        <div><dt>Height</dt><dd>12, 20 or 30 m</dd></div>
+        <div><dt>Wind speed</dt><dd>60 m/s <small>216 km/h</small></dd></div>
+        <div><dt>Load</dt><dd>100 kg <small>0.7 m²</small></dd></div>
+        <div><dt>Lift</dt><dd>Motor winch and wire rope</dd></div>
+        <div><dt>Control</dt><dd>Remote, behind a locked door</dd></div>
+        <div><dt>Power</dt><dd>220 V AC, single phase, 370&nbsp;W</dd></div>
+        <div><dt>Sway</dt><dd>Under 150&nbsp;mm in 22&nbsp;m/s&nbsp;wind</dd></div>
+        <div><dt>Pole</dt><dd>Octagonal, ASTM A572 Gr. 65 steel, galvanized and powder coated</dd></div>
+        <div><dt>Models</dt><dd>AHM-12, AHM-20, AHM-30</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. The wire brake -->
+  <section id="brake">
+    <div class="say">
+      <h2>Go ahead, cut the wire.</h2>
+      <p>It is the first thing people ask about a camera hanging on a rope. Swipe across the orange wire.</p>
+    </div>
+    <div class="cut">
+      <svg id="rig" viewBox="0 0 390 640" role="img" aria-label="Cutaway of the top of an ArtPole. A wire runs from the camera arm, over two wheels, and down inside the pole to the winch.">
+        <defs>
+          <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v9" stroke="#FFC524" stroke-width="3"/></pattern>
+          <clipPath id="view"><rect width="390" height="640"/></clipPath>
+        </defs>
+        <g clip-path="url(#view)">
+          <!-- travelling arm, behind the pole -->
+          <g id="arm">
+            <path class="fill" d="M12 352h390v66H300L70 398 12 384z"/>
+            <path class="line" d="M12 352h390M70 398 82 352"/>
+            <circle class="solid" cx="36" cy="352" r="7"/>
+            <g>
+              <path class="fill" d="M140 352v-10h54v10zM136 342c-6-20-4-44 6-50h50c10 6 12 30 6 50z"/>
+              <circle class="line" cx="167" cy="316" r="9"/>
+              <path class="fill" d="M112 258h112v36H112z"/>
+              <path class="hood" d="M92 236h134l22 6-10 30H136l-18 14H96l-22-34z"/>
+              <path class="solid" d="M100 262h12v26h-12z"/>
+              <circle cx="98" cy="275" r="11" fill="#FFC524"/><circle cx="96" cy="275" r="5.5" fill="#0d2350"/>
+              <image href="assets/artpole-white.webp" x="140" y="243" width="72" height="28"/>
+            </g>
+          </g>
+          <!-- pole, cut open -->
+          <path d="M296 192h78v460h-78z" fill="#0d2350"/>
+          <path class="wall" d="M292 192h9v460h-9zM367 192h9v460h-9z"/>
+          <g id="rollers"><circle class="solid" cx="285" cy="366" r="8"/><circle class="solid" cx="285" cy="406" r="8"/><circle class="solid" cx="383" cy="366" r="8"/><circle class="solid" cx="383" cy="406" r="8"/></g>
+          <!-- head -->
+          <path class="head" d="M8 192V56c0-8 6-14 14-14h346c8 0 14 6 14 14v136"/>
+          <!-- wire -->
+          <path id="tail" class="wire"/>
+          <path id="wire" class="wire"/>
+          <!-- wedge brake -->
+          <path class="wall" d="M126 64h82v18.4L126 107zM126 168h82v-18.4L126 125z"/>
+          <g id="wedgeT"><path class="jaw" d="M134 104.6 196 86v26l-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-6 4z"/></g>
+          <g id="wedgeB"><path class="jaw" d="M134 127.4 196 146v-26l-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-6-4z"/></g>
+          <path id="link" class="rod"/>
+          <path id="spring" class="spring"/>
+          <!-- wheels -->
+          <path class="wall" d="M54 186V150h32v36z"/>
+          <g id="w1"><circle class="wheel" cx="70" cy="150" r="33"/><circle class="solid" cx="70" cy="150" r="6"/><path class="line" d="M70 126v12M70 162v12M46 150h12M82 150h12"/></g>
+          <g id="tilt"><path class="jaw plate" d="M220 178l4-62h16l66 20a14 14 0 0 1 4 26l-70 26z"/><circle class="solid" cx="232" cy="176" r="5"/><circle class="solid" cx="228" cy="124" r="4.5"/></g>
+          <g id="w2"><circle class="wheel" r="33"/><circle class="solid" r="6"/><path class="line" d="M0-24v12M0 12v12M-24 0h12M12 0h12"/></g>
+          <path class="wall" d="M8 184h22v10H8zM44 184h282v10H44zM342 184h40v10h-40z"/>
+          <!-- 20 cm limit -->
+          <g id="limit"><path d="M244 352h22v110h-22z" fill="url(#hatch)" opacity=".55"/><path class="mark" d="M12 352h254M12 462h254"/><text x="14" y="480">20 cm limit</text></g>
+          <text class="held" x="14" y="552" aria-hidden="true">Held within</text><text class="held" x="14" y="594" aria-hidden="true">20 cm.</text>
+          <g class="spark" aria-hidden="true"><path d="M212 100l16-12M216 112h21M212 126l14 12M118 96l-14-13M112 116H92M118 136l-14 13M150 60l-3-17M178 60l5-16M150 172l-3 16M178 172l5 16"/></g>
+          <path id="slash" class="slash"/>
+          <g id="cue"><path class="cue" d="M282 556h104"/><circle class="cue" cx="282" cy="556" r="9"/></g>
+        </g>
+      </svg>
+      <div class="act">
+        <button class="btn" type="button" id="snip">Cut the wire</button>
+        <p id="result" role="status"></p>
+      </div>
+    </div>
+    <div class="why">
+      <h3>The rope brakes itself</h3>
+      <p>Tension in the wire holds a spring-loaded bracket down. <b>When the wire breaks or goes slack, the bracket tips and pushes toothed wedges onto the rope.</b> The arm is held within 20 cm. The brake is mechanical and independent of the winch.</p>
+      <p>A second ISON linkage keeps the arm level even when the load sits to one side.</p>
+      <p class="note">Simplified from the drawings in Korean Patent <span style="white-space:nowrap">10-1944453</span> and shown in slow motion.</p>
+    </div>
+  </section>
+
+  <!-- 4. OnHive -->
+  <section id="onhive">
+    <div class="scrub"><div class="pin">
+      <h2>Same lift. Now it launches drones.</h2>
+      <i class="far"></i>
+      <div class="rise">
+        <i class="mast"></i>
+        <img src="assets/onhive.webp" width="720" height="520" alt="The OnHive drone station: a white hangar with solar panels on its doors, one door open and a drone charging inside">
+      </div>
+      <img class="drone" src="assets/drone1.webp" width="108" height="78" alt=""><img class="drone" src="assets/drone2.webp" width="130" height="99" alt=""><img class="drone" src="assets/drone3.webp" width="130" height="76" alt="">
+      <b class="alt" aria-hidden="true"></b>
+    </div></div>
+    <div class="after">
+      <div class="say">
+        <h3>OnHive, the drone station on a pole</h3>
+        <p><b>Drones leave on set routes, come back, land and charge on their own.</b> The station takes any make of drone and does not need a precise landing. When the station itself needs service, it comes down like the camera does.</p>
+      </div>
+      <dl>
+        <div><dt>Mast</dt><dd>Up to 30 m</dd></div>
+        <div><dt>Hangar</dt><dd>Weatherproof, IP54</dd></div>
+        <div><dt>Power</dt><dd>Mains, or solar with a battery</dd></div>
+        <div><dt>Network</dt><dd>Wi-Fi, LTE or 5G</dd></div>
+        <div><dt>Weather</dt><dd>Reads wind, rain and temperature</dd></div>
+      </dl>
+      <p class="ces"><img src="assets/ces2022.webp" width="120" height="166" loading="lazy" alt="CES Innovation Awards 2022 Honoree badge"><span>The drone station was a CES 2022 Innovation Awards Honoree.</span></p>
+    </div>
+  </section>
+
+  <!-- 5. RoboM -->
+  <section id="robom">
+    <div class="scrub"><div class="pin">
+      <canvas id="tunnel" aria-hidden="true"></canvas>
+      <h2>RoboM rides the rail to the fire.</h2>
+      <p id="duty" role="status">On patrol</p>
+    </div></div>
+    <div class="after">
+      <div class="say">
+        <h3>A guard that carries its own extinguisher</h3>
+        <p>RoboM runs along an overhead rail and watches a tunnel by video and by heat. <b>When it finds a fire, it tracks the heat to its source and uses the extinguisher on board.</b> It also works in cable tunnels, warehouses, plants and along borders.</p>
+      </div>
+      <dl>
+        <div><dt>Thermal camera</dt><dd>0 to 350 °C</dd></div>
+        <div><dt>Video</dt><dd>1080p</dd></div>
+        <div><dt>View</dt><dd>355° pan, −80° to +60° tilt</dd></div>
+        <div><dt>Also senses</dt><dd>Sound, ultrasound, gas and temperature</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 6. Track record -->
+  <section id="record">
+    <div class="say">
+      <h2 aria-label="268 already standing."><span aria-hidden="true"><span class="count"><i>268</i><b id="num">268</b></span> already standing.</span></h2>
+      <p>Installed for public agencies and military units, from the steel complex in Pohang to the islands off Tongyeong. Each mark below is one of them.</p>
+    </div>
+    <canvas id="field" role="img" aria-label="268 small poles, one for each installation"></canvas>
+    <ol>
+      <li><time>2026</time><div><b>Minister’s Commendation, 50 Best SME R&amp;D Achievements</b><span>Korean Ministry of SMEs and Startups</span></div></li>
+      <li><time>2026</time><div><b>Korea Excellent Patent Award, first half</b><span>For the lift that carries a drone station</span></div></li>
+      <li><time>2025</time><div><b>TÜV Rheinland certification</b><span>For the ArtPole lift</span></div></li>
+      <li><time>2022</time><div><b>Innovative Product designation</b><span>Public Procurement Service of Korea</span></div></li>
+      <li><time>2022</time><div><b>CES Innovation Awards Honoree</b><span>Drone station</span></div></li>
+    </ol>
+  </section>
+
+  <!-- 7. Contact -->
+  <section id="contact">
+    <div class="scrub finale"><div class="pin">
+      <h2>Tell us what you need to watch, and from how high.</h2>
+    </div></div>
+    <div class="after" id="reach">
+      <div class="say">
+        <h3>Write to ISON in Pohang</h3>
+        <p>Send the site, the height and the equipment you want to lift. In 2025 ISON took part in GITEX Global in Dubai and Business Meeting Asia in Jakarta.</p>
+        <div class="ways">
+          <a class="btn" href="mailto:sales1@ison.world?subject=ArtPole%20inquiry">Email sales</a>
+          <a class="btn line" href="tel:+82542522589">Call Pohang</a>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:sales1@ison.world">sales1@ison.world</a> <button type="button" id="copy">Copy</button></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+82542522589">+82 54 252 2589</a></dd></div>
+        <div><dt>Address</dt><dd>151 Yeongilmansandan-ro 118beon-gil, Heunghae-eup, Buk-gu, Pohang, Korea</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="more">
+    <h3>Check the details on ison.world</h3>
+    <ul>
+      <li><a target="_blank" rel="noopener" href="https://www.ison.world/en/company_en/certification_en.html">Certificates</a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.ison.world/en/support_en/pdf_en.html">Catalogue</a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.ison.world/en/support_en/video_e.html">Product films</a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.ison.world/en/company_en/history_en.html">Company history</a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.ison.world/en/company_en/location_en.html">Directions</a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.ison.world/www/" hreflang="ko">Korean site</a></li>
+    </ul>
+  </div>
+  <p>Design proposal by Arkendz for ISON Co., Ltd. This is not the official ISON site. Product images, film and logos belong to ISON.</p>
+</footer>
+
+<script src="assets/textures.js" defer></script>
+<script src="assets/three-r180.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>

@@ -38,11 +38,11 @@
   const root = h('div', `akc ${MODE}`);
   // 꾸밈(css)이 오기 전에는 숨긴다: 느린 연결에서 꾸밈 없는 상담 창이 화면에 잠깐 비치던 것
   root.style.display = 'none'; css.addEventListener('load', () => { root.style.display = ''; });
-  const box = h('section', 'akc-box'); box.setAttribute('aria-label', '아켄즈 상담');
+  const box = h('section', 'akc-box'); box.setAttribute('aria-label', '아켄즈 챗봇');
   const head = h('header', 'akc-head');
   // 질문을 하나 누르면 처음 목록이 사라진다. 이 버튼으로 목록과 대화를 오간다(대화는 지워지지 않는다)
   const back = h('button', 'akc-back'); back.type = 'button'; back.hidden = true;
-  head.append(back, h('span', 'akc-mark', '[A–Z]'), h('span', 'akc-name', '아켄즈 상담'));
+  head.append(back, h('span', 'akc-mark', '[A–Z]'), h('span', 'akc-name', '아켄즈 챗봇'));
   // 메일로 문의: 주소를 복사하고 대화창에 안내를 띄운 뒤 메일 앱도 열어 본다(메일 앱이 없으면 복사한 주소로 보내면 된다)
   const mail = h('button', 'akc-mail', '메일로 문의'); mail.type = 'button'; head.append(mail);
   mail.addEventListener('click', async () => {
@@ -67,8 +67,8 @@
   if (MODE === 'page') { root.append(box); }
   else {
     // 정부24처럼 오른쪽 아래 둥근 버튼. 처음 온 사람에게는 한 번만 말풍선으로 알려 준다
-    const open = h('button', 'akc-open'); open.type = 'button'; open.setAttribute('aria-label', '아켄즈 상담 열기');
-    open.append(h('b', '', '[A–Z]'), h('span', '', '상담'));
+    const open = h('button', 'akc-open'); open.type = 'button'; open.setAttribute('aria-label', '아켄즈 챗봇 열기');
+    const nm = h('span', '', '챗봇'); nm.prepend(h('i', '', '아켄즈 ')); open.append(h('b', '', '[A–Z]'), nm);      // 둥근 버튼에서는 '챗봇'만 보인다
     const tip = h('button', 'akc-tip', me.dataset.tip || '궁금한 게 있으면 물어보세요'); tip.type = 'button'; tip.setAttribute('aria-hidden', 'true'); tip.tabIndex = -1;
     let seenTip = false; try { seenTip = !!localStorage.getItem('akc-tip'); } catch (_) {}
     const hideTip = () => { tip.classList.remove('on'); try { localStorage.setItem('akc-tip', '1'); } catch (_) {} };

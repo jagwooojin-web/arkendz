@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://arkendz-chat.arkendz-chat.workers.dev https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arkendz 아켄즈 — If you can name it, I can make it.</title>
-<meta name="description" content="아켄즈는 정우진이 이끄는 작은 스튜디오입니다. 로고, 홈페이지, 앱, 영상, 게임, AI 자동화까지 원하는 것을 처음부터 끝까지 만듭니다.">
+<title>Arkendz 아켄즈 | If you can name it, I can make it.</title>
+<meta name="description" content="아켄즈는 정우진이 이끄는 작은 스튜디오예요. 로고, 홈페이지, 앱, 영상, 게임, AI 자동화까지 처음부터 끝까지 만들어 드려요.">
 <meta name="theme-color" content="#0b0b0c">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://arkendz.com/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Arkendz">
 <meta property="og:title" content="Arkendz 아켄즈">
-<meta property="og:description" content="무엇이든 처음부터 끝까지 만듭니다. If you can name it, I can make it.">
+<meta property="og:description" content="뭐든 처음부터 끝까지 만들어 드려요. If you can name it, I can make it.">
 <meta property="og:url" content="https://arkendz.com/">
 <meta property="og:image" content="https://arkendz.com/og-2.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&family=Instrument+Serif:ital@1&display=swap">
 <link rel="stylesheet" href="fonts/pretendard.css">
-  <script type="module" crossorigin src="./assets/main-DL-dGVhS.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-DkVmcZTo.css">
+  <script type="module" crossorigin src="./assets/main-DxM_rJ3w.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-COXMtzHZ.css">
 </head>
 <body>
 <!--
@@ -44,6 +44,7 @@
   <nav>
     <a href="#index" data-en="Index">작업</a>
     <a href="#ask" data-en="Contact">의뢰</a>
+    <button type="button" data-chat data-en="Chatbot">챗봇</button>
     <button type="button" class="lang" aria-label="언어 / Language"><span data-l="ko">KO</span>/<span data-l="en">EN</span></button>
   </nav>
 </header>
@@ -70,9 +71,9 @@
     <p class="line l3"><span class="rise">I can <em>make</em> it.</span></p>
     </div>
     <div class="hero-foot">
-      <p class="intro" data-en="Arkendz is a small studio led by Woojin Jung. Logos, websites, apps, films, games, AI automation — whatever you need, made start to finish.">아켄즈는 정우진이 이끄는 작은 스튜디오입니다. 로고, 홈페이지, 앱, 영상, 게임, AI 자동화까지 원하는 것을 처음부터 끝까지 만듭니다.</p>
+      <p class="intro" data-en="Arkendz is a small studio led by Woojin Jung. Logos, websites, apps, films, games, AI automation. I make it from start to finish.">아켄즈는 정우진이 이끄는 작은 스튜디오예요. 로고, 홈페이지, 앱, 영상, 게임, AI 자동화까지 처음부터 끝까지 만들어 드려요.</p>
       <p class="cap" id="cap" aria-live="polite"></p>
-      <p class="hint" data-en="Type what you want made · Enter to ask">만들고 싶은 것을 적어 보세요 · Enter 로 의뢰</p>
+      <p class="hint" data-en="Type what you want made · Enter to ask">만들고 싶은 걸 적고 Enter를 눌러 보세요</p>
     </div>
   </section>
 
@@ -106,24 +107,36 @@
   <section class="ask" id="ask" aria-label="의뢰">
     <header class="sec-h"><p data-en="Contact">의뢰</p><p data-en="Start to finish">처음부터 끝까지</p></header>
     <p class="ask-q" id="ask-q"></p>
-    <a class="ask-big" id="ask-mail" href="mailto:woojin.arkendz@gmail.com"><span class="rise">Name it.</span></a>
+    <label class="ask-big" for="f-what"><span class="rise">Name it.</span></label>
     <div class="ask-grid">
+      <!-- 적고 보내기를 누르면 메일로 바로 온다(web3forms). 메일 앱이 없어도 된다 -->
+      <form class="form" id="form" novalidate>
+        <div class="f-row"><label for="f-what" data-en="What you want made">만들고 싶은 것</label><input id="f-what" type="text" autocomplete="off" maxlength="60" enterkeyhint="next" placeholder="예: 가게 홍보영상" data-en-ph="e.g. a promo film for my shop"></div>
+        <div class="f-row"><label for="f-contact" data-en="How to reach you">연락받을 곳</label><input id="f-contact" type="text" autocomplete="off" maxlength="80" enterkeyhint="send" placeholder="전화번호, 메일, 카톡 아이디 중 하나" data-en-ph="Phone, email or KakaoTalk ID"></div>
+        <div class="f-row"><label for="f-more" data-en="Anything else">더 하고 싶은 말</label><textarea id="f-more" rows="2" maxlength="600" placeholder="언제까지, 예산 등. 안 적어도 돼요" data-en-ph="Deadline, budget… optional"></textarea></div>
+        <input type="text" id="f-hp" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="f-err" id="f-err" role="alert"></p>
+        <div class="f-go"><button type="submit" id="f-send" data-en="Send →">보내기 →</button><p data-en="Your contact is used only to reply to you.">연락처는 답장할 때만 써요.</p></div>
+      </form>
+      <div class="f-done" id="f-done" role="status" tabindex="-1" hidden><p class="f-sent" data-en="Sent.">잘 보냈어요.</p><p id="f-sent-what"></p><p data-en="I will get back to you soon.">곧 연락드릴게요.</p><button type="button" id="f-again" data-en="Send another">하나 더 보내기</button></div>
+      <div class="ask-side">
       <ol class="steps">
-        <li><b>1</b><span data-en="Tell me what you want made">만들고 싶은 것을 알려 주세요</span></li>
-        <li><b>2</b><span data-en="I show you a draft">시안을 보여 드립니다</span></li>
-        <li><b>3</b><span data-en="I finish it and hand it over">완성해서 넘겨 드립니다</span></li>
+        <li><b>1</b><span data-en="Tell me what you want made">뭘 만들고 싶은지 알려 주세요</span></li>
+        <li><b>2</b><span data-en="I show you a draft">시안을 보여 드려요</span></li>
+        <li><b>3</b><span data-en="I finish it and hand it over">다 만들어서 넘겨 드려요</span></li>
       </ol>
       <dl class="reach">
         <div><dt data-en="Email">메일</dt><dd><button type="button" id="copy">woojin.arkendz@gmail.com</button></dd></div>
         <div><dt data-en="Instagram">인스타그램</dt><dd><a href="https://www.instagram.com/lumenoakr/" target="_blank" rel="noopener noreferrer">@lumenoakr</a></dd></div>
-        <div><dt data-en="Ask now">바로 묻기</dt><dd data-en="Chat button, bottom right">오른쪽 아래 아켄즈 챗봇</dd></div>
-        <div><dt data-en="Promise">약속</dt><dd data-en="Full refund if I can’t deliver">못 하면 환불합니다</dd></div>
+        <div><dt data-en="Ask now">바로 묻기</dt><dd><button type="button" data-chat data-en="Open the chatbot">챗봇 열기</button></dd></div>
+        <div><dt data-en="Promise">약속</dt><dd data-en="Full refund if I can’t deliver">못 하면 환불해 드려요</dd></div>
       </dl>
+      </div>
     </div>
     <footer class="end"><span>Arkendz</span><span>A → Z</span><span>2026</span></footer>
   </section>
 </main>
 
-<script src="chat/widget.js?v=1797933669" data-mode="bubble" data-api="https://arkendz-chat.arkendz-chat.workers.dev/chat" data-starters="어떤 작업을 맡길 수 있나요?|비용은 얼마인가요?|어떻게 진행되나요?" defer></script>
+<script src="chat/widget.js?v=1797984906" data-mode="bubble" data-api="https://arkendz-chat.arkendz-chat.workers.dev/chat" data-starters="어떤 작업을 맡길 수 있나요?|비용은 얼마인가요?|어떻게 진행되나요?" defer></script>
 </body>
 </html>

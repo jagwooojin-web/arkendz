@@ -53,7 +53,7 @@
   const log = h('div', 'akc-log'); log.setAttribute('role', 'log'); log.setAttribute('aria-live', 'polite');
   const hello = h('div', 'akc-hello');
   hello.append(h('p', 'akc-say', 'If you can name it, I can make it.'),
-    h('p', 'akc-lede', '아켄즈에 맡기기 전에 궁금한 것을 물어보세요. 진행 방식, 비용 안내, 수정과 환불까지 바로 답해 드립니다.'));
+    h('p', 'akc-lede', '아켄즈에 맡기기 전에 궁금한 걸 물어보세요. 진행 방식, 비용, 수정이랑 환불까지 바로 답해 드려요.'));
   const qs = h('ul', 'akc-qs');
   STARTERS.forEach(q => { const li = h('li'); const b = h('button', '', q); b.type = 'button'; b.addEventListener('click', () => send(q)); li.append(b); qs.append(li); });
   hello.append(qs); log.append(hello);
@@ -61,7 +61,7 @@
   const input = h('textarea', 'akc-in'); input.rows = 1; input.maxLength = 600; input.placeholder = '궁금한 것을 적어 주세요'; input.setAttribute('aria-label', '질문');
   const btn = h('button', 'akc-send', '보내기'); btn.type = 'submit';
   form.append(input, btn);
-  const fine = h('p', 'akc-fine', 'AI 상담원이 답합니다. 정확한 견적과 일정은 메일로 안내드립니다. 상담 내용은 더 나은 답을 위해 90일 동안 보관합니다.');
+  const fine = h('p', 'akc-fine', 'AI가 답해요. 정확한 견적과 일정은 메일로 알려 드려요. 상담 내용은 더 나은 답을 위해 90일 동안 보관해요.');
   box.append(head, log, form, fine);
 
   if (MODE === 'page') { root.append(box); }
